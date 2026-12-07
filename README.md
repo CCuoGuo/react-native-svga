@@ -4,13 +4,15 @@
   <h1 align="center"> <code>react-native-svga</code> </h1>
 </p>
 
+[English](./README_en.md) | **简体中文**
+
 本项目基于 [react-native-svga](https://github.com/Smallworld-P/react-native-svga) 开发。
 
 该第三方库的仓库已迁移至 GitCode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-svga` 版本所属关系如下：
 
 | 三方库名称 | 三方库版本（npm地址） | 发布信息 | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | 源码地址 |
 | ---------- | --------------------- | -------- | ---------- | -------- | ----------- | ------------ | -------- |
-| @react-native-ohos/react-native-svga | [~1.0.0（开发中）](https://www.npmjs.com/package/@react-native-ohos/react-native-svga) | [GitHub Releases](https://github.com/react-native-oh-library/react-native-svga/releases) | 0.72.*/0.77.\*/0.82.\*/0.84.\* | 是 | API12+ | 1.0.10 | [master](https://github.com/react-native-oh-library/react-native-svga/tree/master) |
+| @react-native-ohos/react-native-svga | [~1.0.0（开发中）](https://www.npmjs.com/package/@react-native-ohos/react-native-svga) | [GitHub Releases](https://github.com/react-native-oh-library/react-native-svga/releases) | 0.72.*/0.77.\*/0.82.\*/0.84.\*/0.86.\* | 是 | API12+ | 1.0.10 | [master](https://github.com/react-native-oh-library/react-native-svga/tree/master) |
 
 ## 简介
 
@@ -41,7 +43,7 @@ yarn add @react-native-ohos/react-native-svga
 
 |                                      | 是否支持autolink | RN框架版本 |
 | ------------------------------------ | ---------------- | ---------- |
-| ~1.0.0-beta.1                               | 是               | 0.72.*/0.77.\*/0.82.\*/0.84.\*       |
+| ~1.0.0-beta.1                               | 是               | 0.72.*/0.77.\*/0.82.\*/0.84.\*/0.86.\*       |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -165,14 +167,15 @@ ohpm install
 
 本文档内容基于以下版本验证通过：
 
-1. RNOH: 0.84.2; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 26.0.0 Beta1; ROM: 6.0.0.120 SP7;
-2. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120 SP7;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-4. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+1. RNOH: 0.86.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 26.0.0 Release; ROM: 6.0.0.120;
+2. RNOH: 0.84.2; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 26.0.0 Beta1; ROM: 6.0.0.120 SP7;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120 SP7;
+4. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+5. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ### 编译运行API要求
 
-> [!TIP] 当前三方库支持在 `API12+` 工程编译，及 `API12+` ROM 运行。
+> [!TIP] 当前三方库支持在 `API17+` 工程编译，及 `API17+` ROM 运行。
 
 ### 权限要求
 
@@ -302,15 +305,15 @@ SVGAModule.advanceDownload(['https://example.com/gift1.svga', 'https://example.c
 
 以下为当前 OpenHarmony 支持的组件属性说明：
 
+> [!TIP] "平台"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "OpenHarmony平台支持"列为 "是" 表示 OpenHarmony 平台支持该属性；"否" 则表示不支持；"部分支持" 表示仅实现了功能的一部分。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
 ### 组件
-
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
-
-> [!TIP] "OpenHarmony Support"列为 yes 表示 OpenHarmony平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 | 名称 | 参数类型 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
 | ---- | -------- | ---- | ---- | ----------------- | ---- |
-| SVGAView | ISvgaProps | Yes | All | Yes | SVGA 动画渲染组件（视图名 RNSVGA），加载并逐帧渲染 SVGA 位图动画 |
+| SVGAView | ISvgaProps | 是 | All | 是 | SVGA 动画渲染组件（视图名 RNSVGA），加载并逐帧渲染 SVGA 位图动画 |
 
 ### 属性
 
@@ -320,16 +323,16 @@ SVGAModule.advanceDownload(['https://example.com/gift1.svga', 'https://example.c
 
 | 名称 | 参数类型 | 默认值 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
 | ---- | -------- | ------ | ---- | ---- | ----------------- | ---- |
-| source | string | / | Yes | All | Yes | 数据源：http(s) URL / file:// 沙箱路径 / `getAssets` 解析的打包资源 URI |
-| loops | number | 0 | No | All | Yes | 循环次数，0 = 无限循环 |
-| clearsAfterStop | boolean | true | No | All | Yes | 播放完成后是否清空画布 |
-| currentState | 'start' \| 'pause' \| 'stop' \| 'clear' \| 'play' | / | No | All | Yes | 播放状态控制（属性形式，与同名实例方法语义一致） |
-| toFrame | number | / | No | All | Yes | 停靠到指定帧（< 0 忽略） |
-| toPercentage | number | / | No | All | Yes | 停靠到指定进度 0.0~1.0（< 0 忽略） |
-| onFinished | () => void | / | No | All | Yes | 动画播放完成回调 |
-| onFrame | (value: number) => void | / | No | All | Yes | 播放至某帧回调（帧号整数，仅帧号变化时发出，天然节流） |
-| onPercentage | (value: number) => void | / | No | All | Yes | 播放进度回调（0~1 时间进度） |
-| style | object | / | No | All | Yes | 播放区域样式（宽高、背景色等），动画按 AspectFill 居中裁剪显示 |
+| source | string | / | 是 | All | 是 | 数据源：http(s) URL / file:// 沙箱路径 / `getAssets` 解析的打包资源 URI |
+| loops | number | 0 | 否 | All | 是 | 循环次数，0 = 无限循环 |
+| clearsAfterStop | boolean | true | 否 | All | 是 | 播放完成后是否清空画布 |
+| currentState | 'start' \| 'pause' \| 'stop' \| 'clear' \| 'play' | / | 否 | All | 是 | 播放状态控制（属性形式，与同名实例方法语义一致） |
+| toFrame | number | / | 否 | All | 是 | 停靠到指定帧（< 0 忽略） |
+| toPercentage | number | / | 否 | All | 是 | 停靠到指定进度 0.0~1.0（< 0 忽略） |
+| onFinished | () => void | / | 否 | All | 是 | 动画播放完成回调 |
+| onFrame | (value: number) => void | / | 否 | All | 是 | 播放至某帧回调（帧号整数，仅帧号变化时发出，天然节流） |
+| onPercentage | (value: number) => void | / | 否 | All | 是 | 播放进度回调（0~1 时间进度） |
+| style | object | / | 否 | All | 是 | 播放区域样式（宽高、背景色等），动画按 AspectFill 居中裁剪显示 |
 
 ### 实例方法
 
@@ -337,13 +340,13 @@ SVGAModule.advanceDownload(['https://example.com/gift1.svga', 'https://example.c
 
 | 名称 | 类型 | 参数类型 | 返回值 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
 | ---- | ---- | -------- | ------ | ---- | ---- | ----------------- | ---- |
-| load | function | source: string | void | No | All | Yes | 加载（切换）动画数据源 |
-| startAnimation | function | 无 | void | No | All | Yes | 从头开始播放动画 |
-| pauseAnimation | function | 无 | void | No | All | Yes | 暂停在当前帧 |
-| stopAnimation | function | 无 | void | No | All | Yes | 停止播放（clearsAfterStop 决定是否清屏） |
-| clearAnimation | function | 无 | void | No | All | Yes | 停止播放并清空画布 |
-| stepToFrame | function | toFrame: number, andPlay: boolean | void | No | All | Yes | 跳到指定帧，andPlay 决定续播或停靠 |
-| stepToPercentage | function | toPercentage: number, andPlay: boolean | void | No | All | Yes | 跳到指定进度，andPlay 决定续播或停靠 |
+| load | function | source: string | void | 否 | All | 是 | 加载（切换）动画数据源 |
+| startAnimation | function | 无 | void | 否 | All | 是 | 从头开始播放动画 |
+| pauseAnimation | function | 无 | void | 否 | All | 是 | 暂停在当前帧 |
+| stopAnimation | function | 无 | void | 否 | All | 是 | 停止播放（clearsAfterStop 决定是否清屏） |
+| clearAnimation | function | 无 | void | 否 | All | 是 | 停止播放并清空画布 |
+| stepToFrame | function | toFrame: number, andPlay: boolean | void | 否 | All | 是 | 跳到指定帧，andPlay 决定续播或停靠 |
+| stepToPercentage | function | toPercentage: number, andPlay: boolean | void | 否 | All | 是 | 跳到指定进度，andPlay 决定续播或停靠 |
 
 ### API
 
@@ -351,9 +354,9 @@ SVGAModule.advanceDownload(['https://example.com/gift1.svga', 'https://example.c
 
 | 名称 | 类型 | 参数类型 | 返回值 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
 | ---- | ---- | -------- | ------ | ---- | ---- | ----------------- | ---- |
-| getAssets | function | nodeRequire: number | string | No | All | Yes | 解析 `require('./x.svga')` 打包资源为原生可读 URI |
-| isCached | function | url: string | Promise\<boolean\> | No | All | Yes | 查询 URL 是否已缓存到本地（鸿蒙与 Android 语义一致：真实查询本地缓存；iOS 恒返回 true，为原库行为） |
-| advanceDownload | function | urls: Array\<string\> | void | No | All | Yes | 批量预下载网络 svga 到缓存目录（非 http(s) 源静默跳过，失败静默） |
+| getAssets | function | nodeRequire: number | string | 否 | All | 是 | 解析 `require('./x.svga')` 打包资源为原生可读 URI |
+| isCached | function | url: string | Promise\<boolean\> | 否 | All | 是 | 查询 URL 是否已缓存到本地（鸿蒙与 Android 语义一致：真实查询本地缓存；iOS 恒返回 true，为原库行为） |
+| advanceDownload | function | urls: Array\<string\> | void | 否 | All | 是 | 批量预下载网络 svga 到缓存目录（非 http(s) 源静默跳过，失败静默） |
 
 ## 遗留问题
 

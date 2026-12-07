@@ -4,13 +4,15 @@
   <h1 align="center"> <code>react-native-svga</code> </h1>
 </p>
 
+**English** | [简体中文](./README.md)
+
 This project is based on [react-native-svga](https://github.com/Smallworld-P/react-native-svga) .
 
 This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-svga`, The version correspondence details are as follows:
 
 | Name | Version(Npm Address) | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | Source code address |
 | ---- | -------------------- | ------------------- | -------------------- | ------------------ | ------------------- | -------------------------- | ------------------- |
-| @react-native-ohos/react-native-svga | [~1.0.0 (in development)](https://www.npmjs.com/package/@react-native-ohos/react-native-svga) | [GitHub Releases](https://github.com/react-native-oh-library/react-native-svga/releases) | 0.72.*/0.77.\*/0.82.\*/0.84.\* | Yes | API12+ | 1.0.10 | [master](https://github.com/react-native-oh-library/react-native-svga/tree/master) |
+| @react-native-ohos/react-native-svga | [~1.0.0 (in development)](https://www.npmjs.com/package/@react-native-ohos/react-native-svga) | [GitHub Releases](https://github.com/react-native-oh-library/react-native-svga/releases) | 0.72.*/0.77.\*/0.82.\*/0.84.\*/0.86.\* | Yes | API12+ | 1.0.10 | [master](https://github.com/react-native-oh-library/react-native-svga/tree/master) |
 
 ## Introduction
 
@@ -42,7 +44,7 @@ yarn add @react-native-ohos/react-native-svga
 
 |                        | Is supported autolink | Supported RN Version |
 | ---------------------- | --------------------- | -------------------- |
-| ~1.0.0-beta.1                 | Yes                   | 0.72.*/0.77.\*/0.82.\*/0.84.\*       |
+| ~1.0.0-beta.1                 | Yes                   | 0.72.*/0.77.\*/0.82.\*/0.84.\*/0.86.\* |
 
 Projects using AutoLink need to be configured according to this document, AutoLink framework guide: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -167,14 +169,15 @@ Then build and run the code.
 
 This document is verified based on the following versions:
 
-1. RNOH: 0.84.2; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 26.0.0 Beta1; ROM: 6.0.0.120 SP7;
-2. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120 SP7;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-4. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+1. RNOH: 0.86.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 26.0.0 Release; ROM: 6.0.0.120;
+2. RNOH: 0.84.2; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 26.0.0 Beta1; ROM: 6.0.0.120 SP7;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120 SP7;
+4. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+5. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ### API requirements
 
-> [!TIP] The current third-party library supports compilation in `API12+` projects and execution on `API12+` ROMs.
+> [!TIP] The current third-party library supports compilation in `API17+` projects and execution on `API17+` ROMs.
 
 ### Permission requirements
 
@@ -194,7 +197,7 @@ requestPermissions: [
 
 The following code shows the basic use scenario of the repository:
 
-> [!WARNING] The name of the imported repository remains unchanged (`react-native-svga`, mapped to the HarmonyOS package via the RNOH alias).
+> [!WARNING] The name of the imported repository remains unchanged (`react-native-svga`, mapped to the OpenHarmony package via the RNOH alias).
 
 ```tsx
 import React, {useRef} from 'react';
@@ -238,7 +241,7 @@ export default App;
 The complete chain of `getAssets(require(...))` local packaged assets on OpenHarmony:
 
 1. The svga file is placed with the JS project (e.g. `assets/svga/angel.svga`) and resolved by `SVGAModule.getAssets(require('./assets/svga/angel.svga'))` (see the utility methods above);
-2. When building the bundle, the metro asset pipeline copies the file into `entry/src/main/resources/rawfile/assets/` of the HarmonyOS project (the RNOH `getAssetsDest()` convention; in dev mode the file is not copied — it is read over http via the metro server + hdc rport proxy);
+2. When building the bundle, the metro asset pipeline copies the file into `entry/src/main/resources/rawfile/assets/` of the OpenHarmony project (the RNOH `getAssetsDest()` convention; in dev mode the file is not copied — it is read over http via the metro server + hdc rport proxy);
 3. In bundle mode `getAssets` returns a URI starting with `asset://` (the path is relative to `rawfile/assets/`); the native side strips the `asset://` scheme and reads it via the rawfile candidate chain (including the `assets/` prefix) (`resourceManager.getRawFileContent`).
 
 > [!TIP] You can also skip require and reference rawfile directly: put the svga file into `entry/src/main/resources/rawfile/` and play it with `source={'resource://RAWFILE/angel.svga'}`; when a bare resource name / relative path is passed (e.g. `'angel.svga'`), the native side tries rawfile (as-is) → rawfile (`assets/` prefix) → sandbox → rawfile (file name) in order.
@@ -302,15 +305,15 @@ SVGAModule.advanceDownload(['https://example.com/gift1.svga', 'https://example.c
 
 For details, see [react-native-svga](https://github.com/Smallworld-P/react-native-svga).
 
-The following are the currently supported component properties on HarmonyOS:
+The following are the currently supported component properties on OpenHarmony:
+
+> [!TIP] The "Platform" column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of "OpenHarmony Platform Support" is "Yes", it means that the OpenHarmony platform supports this property; "No" means the opposite; "Partially" means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 ### Components
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
-
-| Name | Type | Required | Platform | HarmonyOS Support | Description |
+| Name | Type | Required | Platform | OpenHarmony Platform Support | Description |
 | ---- | ---- | -------- | -------- | ----------------- | ----------- |
 | SVGAView | ISvgaProps | Yes | All | Yes | SVGA animation rendering component (view name RNSVGA), loads and renders bitmap SVGA animations frame by frame |
 
@@ -320,7 +323,7 @@ The following are the currently supported component properties on HarmonyOS:
 
 **ISvgaProps**
 
-| Name | Type | Default | Required | Platform | HarmonyOS Support | Description |
+| Name | Type | Default | Required | Platform | OpenHarmony Platform Support | Description |
 | ---- | ---- | ------- | -------- | -------- | ----------------- | ----------- |
 | source | string | / | Yes | All | Yes | Data source: http(s) URL / `file://` sandbox path / packaged asset URI resolved by `getAssets` |
 | loops | number | 0 | No | All | Yes | Loop count, 0 = infinite looping |
@@ -337,7 +340,7 @@ The following are the currently supported component properties on HarmonyOS:
 
 **SVGAView instance methods**, invoked through the component's ref, for example: `svgaRef.current?.startAnimation()`.
 
-| Name | Type | Parameter Type | Return Value | Required | Platform | HarmonyOS Support | Description |
+| Name | Type | Parameter Type | Return Value | Required | Platform | OpenHarmony Platform Support | Description |
 | ---- | ---- | -------------- | ------------ | -------- | -------- | ----------------- | ----------- |
 | load | function | source: string | void | No | All | Yes | Load (switch) the animation data source |
 | startAnimation | function | / | void | No | All | Yes | Play the animation from the beginning |
@@ -351,19 +354,19 @@ The following are the currently supported component properties on HarmonyOS:
 
 **SVGAModule static methods**, a utility class providing local asset resolution and cache management.
 
-| Name | Type | Parameter Type | Return Value | Required | Platform | HarmonyOS Support | Description |
+| Name | Type | Parameter Type | Return Value | Required | Platform | OpenHarmony Platform Support | Description |
 | ---- | ---- | -------------- | ------------ | -------- | -------- | ----------------- | ----------- |
 | getAssets | function | nodeRequire: number | string | No | All | Yes | Resolve the `require('./x.svga')` packaged asset into a natively readable URI |
-| isCached | function | url: string | Promise\<boolean\> | No | All | Yes | Query whether the URL has been cached locally (HarmonyOS has the same semantics as Android: a real local cache query; iOS always returns true, which is the original library's behavior) |
+| isCached | function | url: string | Promise\<boolean\> | No | All | Yes | Query whether the URL has been cached locally (OpenHarmony has the same semantics as Android: a real local cache query; iOS always returns true, which is the original library's behavior) |
 | advanceDownload | function | urls: Array\<string\> | void | No | All | Yes | Batch pre-download network svga files to the cache directory (non-http(s) sources are silently skipped; failures are silent) |
 
 ## Known Issues
 
 **Rendering capabilities**
 
-- [ ] SVGA vector sprites (v1 FrameEntity vector shapes / v2 shapes and dynamicShapes SVG path fill/stroke/gradient) are not implemented — the original library's Android/iOS relies on the vector rendering built into the SVGAPlayer engine; the HarmonyOS engine is self-developed in this library, and the first version implements the bitmap pipeline as defined by the PRD (complete coverage of the bitmap animation use cases of this fork's live-streaming gift scenarios; all Example samples can be played normally). The bitmap parts of vector resources can still be rendered normally; vector sprites are gracefully skipped without crashing
+- [ ] SVGA vector sprites (v1 FrameEntity vector shapes / v2 shapes and dynamicShapes SVG path fill/stroke/gradient) are not implemented — the original library's Android/iOS relies on the vector rendering built into the SVGAPlayer engine; the OpenHarmony engine is self-developed in this library, and the first version implements the bitmap pipeline as defined by the PRD (complete coverage of the bitmap animation use cases of this fork's live-streaming gift scenarios; all Example samples can be played normally). The bitmap parts of vector resources can still be rendered normally; vector sprites are gracefully skipped without crashing
 - [ ] matte masks (mask blending effects between sprites) are not implemented — same as above, not the goal of the bitmap pipeline; measured samples in this library's Example do not use matte
-- [ ] SVGA audio tracks (embedded audio playback) are not implemented — the original library's Android/iOS sides do not expose playback APIs either (not implemented upstream, not a HarmonyOS platform deficiency); HarmonyOS behaves consistently with both ends
+- [ ] SVGA audio tracks (embedded audio playback) are not implemented — the original library's Android/iOS sides do not expose playback APIs either (not implemented upstream, not a OpenHarmony platform deficiency); OpenHarmony behaves consistently with both ends
 
 **Others**
 
@@ -397,8 +400,8 @@ The following are the currently supported component properties on HarmonyOS:
 /react-native-svga  # project root
 ├── src/                # JS-side source (index.tsx entry: SVGAView/SVGAModule; specs/v1 Codegen specs)
 ├── dist/               # JS build artifacts (commonjs / module / typescript)
-├── harmony/            # HarmonyOS platform adaptation layer (HAR source project and build artifact)
-│   ├── svga/           # HarmonyOS HAR source project (cpp Package registration + ets self-developed rendering engine svga/)
+├── harmony/            # OpenHarmony platform adaptation layer (HAR source project and build artifact)
+│   ├── svga/           # OpenHarmony HAR source project (cpp Package registration + ets self-developed rendering engine svga/)
 │   └── svga.har        # HAR build artifact
 ├── example/            # demo test project (RN-side source + harmony OpenHarmony project + svga sample assets)
 ├── package.json        # npm package @react-native-ohos/react-native-svga descriptor
