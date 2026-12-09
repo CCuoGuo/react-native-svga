@@ -126,8 +126,8 @@ export class SVGAModule {
    * <SVGAView source={uri} style={{width: 300, height: 300}} />
    * ```
    */
-  static getAssets(nodeRequire: number | string): string {
-    const resolved = resolveAssetSource(nodeRequire as number);
+  static getAssets(nodeRequire: number): string {
+    const resolved = resolveAssetSource(nodeRequire);
     return resolved ? resolved.uri : '';
   }
 

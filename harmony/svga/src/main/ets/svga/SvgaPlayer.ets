@@ -49,6 +49,8 @@ export interface SvgaPlayerCallbacks {
 }
 
 export class SvgaPlayer {
+  // 仅类型注解声明（放宽，无初始化器）：两字段为必传构造参数，
+  // 由 constructor 首行赋值，满足严格属性初始化检查。
   private renderCtx: CanvasRenderingContext2D;
   private callbacks: SvgaPlayerCallbacks;
   private movie: SvgaMovie | null = null;

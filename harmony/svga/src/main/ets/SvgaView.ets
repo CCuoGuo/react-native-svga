@@ -81,6 +81,9 @@ class SvgaEventFinishedPayload {}
 @Component
 export struct SvgaView {
   public static readonly NAME = RNSVGA.NAME;
+  // 仅类型注解放宽（definite assignment `!`，无本地初始化器）：RNOH 经
+  // @Builder 实例化 `SvgaView({ ctx, tag })` 在组件构造时注入 ctx；
+  // 首读位于 aboutToAppear（此时已就绪），与 RNOH 组件标准写法一致。
   public ctx!: RNOHContext;
   public tag: number = 0;
   private eventEmitter: RNSVGA.EventEmitter | undefined = undefined;

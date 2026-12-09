@@ -393,7 +393,7 @@ SVGAModule.advanceDownload(['https://example.com/gift1.svga', 'https://example.c
 ```text
 /react-native-svga  # 项目根目录
 ├── src/                # JS 侧源码（index.tsx 入口：SVGAView/SVGAModule；specs/v1 Codegen 规范）
-├── dist/               # JS 构建产物（commonjs / module / typescript）
+├── dist/               # JS 构建产物（prepare / bob build 生成，不入仓库；commonjs / module / typescript）
 ├── harmony/            # 鸿蒙平台适配层（HAR 源码工程与构建产物）
 │   ├── svga/           # 鸿蒙 HAR 源码工程（cpp Package 注册 + ets 自研渲染引擎 svga/）
 │   └── svga.har        # HAR 构建产物
